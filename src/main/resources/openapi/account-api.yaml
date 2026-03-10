@@ -36,6 +36,36 @@ paths:
                   $ref: '#/components/schemas/AccountResponse'
           description: Successful operation
 
+  /api/v1/accounts/{id}:
+    get:
+      tags: [ Account ]
+      summary: Get account by ID
+      operationId: getAccountById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccountResponse' }
+          description: Successful operation
+        '404':
+          description: Account not found
+    delete:
+      tags: [ Account ]
+      summary: Delete an account by ID
+      operationId: deleteAccountById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        '204':
+          description: Deleted successfully
 components:
   schemas:
     AccountRequest:
@@ -43,7 +73,7 @@ components:
       required: [ number, type, initialBalance, customerId ]
       properties:
         number: { type: string }
-        type: { type: string, enum: [AHORROS, CORRIENTE] }
+        type: { type: string, enum: [ AHORROS, CORRIENTE ] }
         initialBalance: { type: number, format: double }
         status: { type: boolean, default: true }
         customerId: { type: integer, format: int64 } # ID del cliente en el otro micro

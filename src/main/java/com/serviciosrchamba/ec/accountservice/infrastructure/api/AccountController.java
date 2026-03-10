@@ -1,6 +1,8 @@
 package com.serviciosrchamba.ec.accountservice.infrastructure.api;
 
 import com.serviciosrchamba.ec.accountservice.application.usecase.CreateAccountUseCase;
+import com.serviciosrchamba.ec.accountservice.application.usecase.DeleteAccountUseCase;
+import com.serviciosrchamba.ec.accountservice.application.usecase.GetAccountByIdUseCase;
 import com.serviciosrchamba.ec.accountservice.application.usecase.GetAllAccountsUseCase;
 import com.serviciosrchamba.ec.accountservice.infrastructure.model.AccountRequest;
 import com.serviciosrchamba.ec.accountservice.infrastructure.model.AccountResponse;
@@ -18,11 +20,25 @@ public class AccountController implements AccountApi {
 
     private final CreateAccountUseCase createAccountUseCase;
     private final GetAllAccountsUseCase getAllAccountsUseCase;
+    private final DeleteAccountUseCase deleteAccountUseCase;
+    private final GetAccountByIdUseCase getAccountByIdUseCase;
 
     @Override
     public Mono<ResponseEntity<AccountResponse>> createAccount(Mono<AccountRequest> accountRequest, ServerWebExchange exchange) {
         return createAccountUseCase.execute(accountRequest)
                 .map(response -> ResponseEntity.status(HttpStatus.CREATED).body(response));
+    }
+
+    @Override
+    public Mono<ResponseEntity<Void>> deleteAccountById(Long id, ServerWebExchange exchange) {
+        return deleteAccountUseCase.execute(id)
+                .thenReturn(ResponseEntity.noContent().build());
+    }
+
+    @Override
+    public Mono<ResponseEntity<AccountResponse>> getAccountById(Long id, ServerWebExchange exchange) {
+        return getAccountByIdUseCase.execute(id)
+                .map(ResponseEntity::ok);
     }
 
     @Override

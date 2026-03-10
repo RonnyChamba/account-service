@@ -12,4 +12,8 @@ public interface AccountRepository {
 
     Flux<Account> findAll();
 
+    Mono<Boolean> existsById(Long id);
+
+    Mono<Void> deleteLogical(Long id);
+
 }

@@ -40,4 +40,22 @@ public class AccountRepositoryAdapter implements AccountRepository {
         return repository.findAll()
                 .map(mapperService::toDomain);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Mono<Boolean> existsById(Long id) {
+        return repository.existsByIdAndStatusTrue(id);
+    }
+
+    @Override
+    @Transactional
+    public Mono<Void> deleteLogical(Long id) {
+        return repository.findById(id)
+                .switchIfEmpty(Mono.empty())
+                .flatMap(account -> {
+                    account.setStatus(false);
+                    return repository.save(account);
+                })
+                .then();
+    }
 }
