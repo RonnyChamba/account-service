@@ -44,6 +44,12 @@ public class AccountRepositoryAdapter implements AccountRepository {
     }
 
     @Override
+    public Flux<Account> findAllByCustomerId(Long customerId) {
+        return repository.findAllByCustomerIdAndStatusIsTrue(customerId)
+                .map(mapperService::toDomain);
+    }
+
+    @Override
     @Transactional(readOnly = true)
     public Mono<Boolean> existsById(Long id) {
         return repository.existsByIdAndStatusTrue(id);

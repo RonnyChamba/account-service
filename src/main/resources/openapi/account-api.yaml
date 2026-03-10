@@ -89,7 +89,39 @@ paths:
           description: Saldo no disponible o datos inválidos
         '404':
           description: Cuenta no encontrada
-
+  /api/v1/reports:
+    get:
+      tags: [ Report ]
+      summary: Generate account statement report
+      operationId: getAccountStatement
+      parameters:
+        - name: startDate
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: clientId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportResponse'
 components:
   schemas:
     AccountRequest:
@@ -148,3 +180,15 @@ components:
           description: Saldo disponible después del movimiento
         accountNumber:
           type: string
+
+    ReportResponse:
+      type: object
+      properties:
+        date: { type: string, format: date }
+        customerName: { type: string }
+        accountNumber: { type: string }
+        accountType: { type: string }
+        initialBalance: { type: number, format: double }
+        status: { type: boolean }
+        movementAmount: { type: number, format: double }
+        availableBalance: { type: number, format: double }

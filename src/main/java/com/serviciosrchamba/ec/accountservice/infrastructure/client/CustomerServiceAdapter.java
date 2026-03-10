@@ -1,6 +1,8 @@
 package com.serviciosrchamba.ec.accountservice.infrastructure.client;
 
+import com.serviciosrchamba.ec.accountservice.domain.exception.ResourceNotFoundException;
 import com.serviciosrchamba.ec.accountservice.domain.repository.CustomerServicePort;
+import com.serviciosrchamba.ec.accountservice.infrastructure.client.dto.ExternalCustomerResponse;
 import lombok.RequiredArgsConstructor;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -31,5 +33,16 @@ public class CustomerServiceAdapter implements CustomerServicePort {
                 .toBodilessEntity()
                 .map(response -> response.getStatusCode().is2xxSuccessful())
                 .onErrorReturn(false);
+    }
+
+    @Override
+    public Mono<ExternalCustomerResponse> getCustomerById(Long id) {
+        LOGGER.info("Fetching customer details for id: {}", id);
+        return webClient.baseUrl(customerServiceUrl).build()
+                .get()
+                .uri("/api/v1/customers/{id}", id)
+                .retrieve()
+                .bodyToMono(ExternalCustomerResponse.class)
+                .onErrorResume(e -> Mono.error(new ResourceNotFoundException("Customer not found with ID: " + id)));
     }
 }

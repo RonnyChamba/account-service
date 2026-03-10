@@ -14,6 +14,8 @@ public interface AccountRepository {
 
     Flux<Account> findAll();
 
+    Flux<Account> findAllByCustomerId(Long customerId);
+
     Mono<Boolean> existsById(Long id);
 
     Mono<Account> findByNumber(String number);

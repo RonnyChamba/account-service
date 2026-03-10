@@ -10,6 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.time.LocalDateTime;
+
 @Service
 @RequiredArgsConstructor
 public class MovementRepositoryAdapter implements MovementRepository {
@@ -33,6 +35,12 @@ public class MovementRepositoryAdapter implements MovementRepository {
     @Override
     public Flux<Movement> findAll() {
         return repository.findAll()
+                .map(mapper::toDomain);
+    }
+
+    @Override
+    public Flux<Movement> findByAccountIdAndDateBetween(Long accountId, LocalDateTime startDate, LocalDateTime endDate) {
+        return repository.findByAccountIdAndCreatedAtBetween(accountId, startDate, endDate)
                 .map(mapper::toDomain);
     }
 }
