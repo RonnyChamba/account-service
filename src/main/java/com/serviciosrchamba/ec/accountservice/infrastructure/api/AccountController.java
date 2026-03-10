@@ -1,6 +1,7 @@
 package com.serviciosrchamba.ec.accountservice.infrastructure.api;
 
 import com.serviciosrchamba.ec.accountservice.application.usecase.CreateAccountUseCase;
+import com.serviciosrchamba.ec.accountservice.application.usecase.GetAllAccountsUseCase;
 import com.serviciosrchamba.ec.accountservice.infrastructure.model.AccountRequest;
 import com.serviciosrchamba.ec.accountservice.infrastructure.model.AccountResponse;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,7 @@ import reactor.core.publisher.Mono;
 public class AccountController implements AccountApi {
 
     private final CreateAccountUseCase createAccountUseCase;
+    private final GetAllAccountsUseCase getAllAccountsUseCase;
 
     @Override
     public Mono<ResponseEntity<AccountResponse>> createAccount(Mono<AccountRequest> accountRequest, ServerWebExchange exchange) {
@@ -25,6 +27,6 @@ public class AccountController implements AccountApi {
 
     @Override
     public Mono<ResponseEntity<Flux<AccountResponse>>> getAllAccounts(ServerWebExchange exchange) {
-        return null;
+        return Mono.just(ResponseEntity.ok(getAllAccountsUseCase.execute()));
     }
 }
