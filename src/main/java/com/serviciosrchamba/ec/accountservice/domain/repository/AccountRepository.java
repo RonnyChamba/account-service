@@ -4,6 +4,8 @@ import com.serviciosrchamba.ec.accountservice.domain.model.Account;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.math.BigDecimal;
+
 public interface AccountRepository {
 
     Mono<Account> save(Account account);
@@ -13,6 +15,10 @@ public interface AccountRepository {
     Flux<Account> findAll();
 
     Mono<Boolean> existsById(Long id);
+
+    Mono<Account> findByNumber(String number);
+
+    Mono<Account> updateBalance(Long id, BigDecimal newBalance);
 
     Mono<Void> deleteLogical(Long id);
 

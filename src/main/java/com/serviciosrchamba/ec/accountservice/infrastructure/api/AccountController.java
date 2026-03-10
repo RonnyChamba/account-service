@@ -1,9 +1,9 @@
 package com.serviciosrchamba.ec.accountservice.infrastructure.api;
 
-import com.serviciosrchamba.ec.accountservice.application.usecase.CreateAccountUseCase;
-import com.serviciosrchamba.ec.accountservice.application.usecase.DeleteAccountUseCase;
-import com.serviciosrchamba.ec.accountservice.application.usecase.GetAccountByIdUseCase;
-import com.serviciosrchamba.ec.accountservice.application.usecase.GetAllAccountsUseCase;
+import com.serviciosrchamba.ec.accountservice.application.usecase.account.CreateAccountUseCase;
+import com.serviciosrchamba.ec.accountservice.application.usecase.account.DeleteAccountUseCase;
+import com.serviciosrchamba.ec.accountservice.application.usecase.account.GetAccountByIdUseCase;
+import com.serviciosrchamba.ec.accountservice.application.usecase.account.GetAllAccountsUseCase;
 import com.serviciosrchamba.ec.accountservice.infrastructure.model.AccountRequest;
 import com.serviciosrchamba.ec.accountservice.infrastructure.model.AccountResponse;
 import lombok.RequiredArgsConstructor;

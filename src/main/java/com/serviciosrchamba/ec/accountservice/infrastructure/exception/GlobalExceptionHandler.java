@@ -1,5 +1,6 @@
 package com.serviciosrchamba.ec.accountservice.infrastructure.exception;
 
+import com.serviciosrchamba.ec.accountservice.domain.exception.InsufficientBalanceException;
 import com.serviciosrchamba.ec.accountservice.domain.exception.ResourceConflictException;
 import com.serviciosrchamba.ec.accountservice.domain.exception.ResourceNotFoundException;
 import org.apache.logging.log4j.LogManager;
@@ -31,6 +32,17 @@ public class GlobalExceptionHandler {
         problemDetail.setType(URI.create("/errors/not-found"));
 
         return Mono.just(ResponseEntity.status(HttpStatus.NOT_FOUND).body(problemDetail));
+    }
+
+    @ExceptionHandler(InsufficientBalanceException.class)
+    public Mono<ResponseEntity<ProblemDetail>> handleInsufficientBalanceException(InsufficientBalanceException ex) {
+        LOGGER.error("InsufficientBalanceException: {}", ex.getMessage());
+
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problemDetail.setTitle("Insufficient Balance");
+        problemDetail.setType(URI.create("/errors/insufficient-balance"));
+
+        return Mono.just(ResponseEntity.status(HttpStatus.BAD_REQUEST).body(problemDetail));
     }
 
     @ExceptionHandler(ResourceConflictException.class)

@@ -10,6 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.math.BigDecimal;
+
 
 @Service
 @RequiredArgsConstructor
@@ -45,6 +47,25 @@ public class AccountRepositoryAdapter implements AccountRepository {
     @Transactional(readOnly = true)
     public Mono<Boolean> existsById(Long id) {
         return repository.existsByIdAndStatusTrue(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Mono<Account> findByNumber(String number) {
+        return repository.findByNumberAndStatusTrue(number)
+                .map(mapperService::toDomain);
+    }
+
+    @Override
+    @Transactional
+    public Mono<Account> updateBalance(Long id, BigDecimal newBalance) {
+        return repository.findByIdAndStatusTrue(id)
+                .switchIfEmpty(Mono.empty())
+                .flatMap(account -> {
+                    account.setInitialBalance(newBalance);
+                    return repository.save(account);
+                })
+                .map(mapperService::toDomain);
     }
 
     @Override

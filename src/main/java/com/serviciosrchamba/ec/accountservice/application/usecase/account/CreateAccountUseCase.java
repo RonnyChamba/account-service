@@ -1,4 +1,4 @@
-package com.serviciosrchamba.ec.accountservice.application.usecase;
+package com.serviciosrchamba.ec.accountservice.application.usecase.account;
 
 import com.serviciosrchamba.ec.accountservice.domain.exception.ResourceNotFoundException;
 import com.serviciosrchamba.ec.accountservice.domain.repository.AccountRepository;

@@ -13,4 +13,6 @@ public interface PostgresAccountRepository extends ReactiveCrudRepository<Accoun
     Flux<AccountEntity> findAllByStatusIsTrue();
 
     Mono<AccountEntity> findByIdAndStatusTrue(Long id);
+
+    Mono<AccountEntity> findByNumberAndStatusTrue(String number);
 }
