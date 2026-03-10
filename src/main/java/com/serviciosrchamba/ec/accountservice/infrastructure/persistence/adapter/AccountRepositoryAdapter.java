@@ -30,14 +30,14 @@ public class AccountRepositoryAdapter implements AccountRepository {
     @Override
     @Transactional(readOnly = true)
     public Mono<Account> findById(Long id) {
-        return repository.findById(id)
+        return repository.findByIdAndStatusTrue(id)
                 .map(mapperService::toDomain);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Flux<Account> findAll() {
-        return repository.findAll()
+        return repository.findAllByStatusIsTrue()
                 .map(mapperService::toDomain);
     }
 
