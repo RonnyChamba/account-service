@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: Account Service API
+  version: 1.0.0
+paths:
+  /api/v1/accounts:
+    post:
+      tags: [ Account ]
+      summary: Create a new account
+      operationId: createAccount
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountRequest'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountResponse'
+        '404':
+          description: Customer not found
+    get:
+      tags: [ Account ]
+      summary: Get all accounts
+      operationId: getAllAccounts
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AccountResponse'
+          description: Successful operation
+
+components:
+  schemas:
+    AccountRequest:
+      type: object
+      required: [ number, type, initialBalance, customerId ]
+      properties:
+        number: { type: string }
+        type: { type: string, enum: [AHORROS, CORRIENTE] }
+        initialBalance: { type: number, format: double }
+        status: { type: boolean, default: true }
+        customerId: { type: integer, format: int64 } # ID del cliente en el otro micro
+
+    AccountResponse:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        number: { type: string }
+        type: { type: string }
+        initialBalance: { type: number }
+        status: { type: boolean }
+        customerId: { type: integer }

@@ -1,0 +1,30 @@
+package com.serviciosrchamba.ec.accountservice.infrastructure.api;
+
+import com.serviciosrchamba.ec.accountservice.application.usecase.CreateAccountUseCase;
+import com.serviciosrchamba.ec.accountservice.infrastructure.model.AccountRequest;
+import com.serviciosrchamba.ec.accountservice.infrastructure.model.AccountResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ServerWebExchange;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+@RestController
+@RequiredArgsConstructor
+public class AccountController implements AccountApi {
+
+    private final CreateAccountUseCase createAccountUseCase;
+
+    @Override
+    public Mono<ResponseEntity<AccountResponse>> createAccount(Mono<AccountRequest> accountRequest, ServerWebExchange exchange) {
+        return createAccountUseCase.execute(accountRequest)
+                .map(response -> ResponseEntity.status(HttpStatus.CREATED).body(response));
+    }
+
+    @Override
+    public Mono<ResponseEntity<Flux<AccountResponse>>> getAllAccounts(ServerWebExchange exchange) {
+        return null;
+    }
+}
