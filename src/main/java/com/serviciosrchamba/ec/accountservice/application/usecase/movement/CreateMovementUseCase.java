@@ -4,7 +4,9 @@ import com.serviciosrchamba.ec.accountservice.domain.exception.InsufficientBalan
 import com.serviciosrchamba.ec.accountservice.domain.exception.ResourceNotFoundException;
 import com.serviciosrchamba.ec.accountservice.domain.model.Movement;
 import com.serviciosrchamba.ec.accountservice.domain.repository.AccountRepository;
+import com.serviciosrchamba.ec.accountservice.domain.repository.MessageProducerPort;
 import com.serviciosrchamba.ec.accountservice.domain.repository.MovementRepository;
+import com.serviciosrchamba.ec.accountservice.infrastructure.client.dto.TransactionEvent;
 import com.serviciosrchamba.ec.accountservice.infrastructure.mapper.IAccountMapperService;
 import com.serviciosrchamba.ec.accountservice.infrastructure.model.MovementRequest;
 import com.serviciosrchamba.ec.accountservice.infrastructure.model.MovementResponse;
@@ -25,6 +27,7 @@ public class CreateMovementUseCase {
     private final AccountRepository accountRepository;
     private final MovementRepository movementRepository;
     private final IAccountMapperService mapperService;
+    private final MessageProducerPort messageProducerPort;
 
     public Mono<MovementResponse> execute(Mono<MovementRequest> request) {
 
@@ -66,6 +69,18 @@ public class CreateMovementUseCase {
                             // Guardar cuenta y luego movimiento
                             return accountRepository.updateBalance(account.getId(), account.getInitialBalance())
                                     .then(movementRepository.save(movement))
+                                    .doOnSuccess(savedMov -> {
+                                        // Disparamos el evento al terminar con éxito
+                                        assert savedMov != null;
+                                        TransactionEvent event = new TransactionEvent(
+                                                account.getNumber(),
+                                                savedMov.getType(),
+                                                savedMov.getAmount(),
+                                                savedMov.getBalance(),
+                                                account.getCustomerId()
+                                        );
+                                        messageProducerPort.sendTransactionEvent(event);
+                                    })
                                     .map(savedMovement -> {
                                         var resp = mapperService.toMovementResponse(savedMovement);
                                         resp.setAccountNumber(account.getNumber());
